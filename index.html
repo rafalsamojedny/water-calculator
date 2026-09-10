@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Kalkulator temperatury wody</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --text: #1a2027;
+    --muted: #62727f;
+    --accent: #2f8fd1;
+    --accent-dark: #1f6fa8;
+    --border: #dfe6ec;
+    --error-bg: #fdecec;
+    --error-text: #b3261e;
+    --hot: #e8683c;
+    --cold: #3c9ce8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181c;
+      --card: #1e2429;
+      --text: #eef2f5;
+      --muted: #9aa8b2;
+      --accent: #4fa8e0;
+      --accent-dark: #6fbaea;
+      --border: #2c343b;
+      --error-bg: #3a2222;
+      --error-text: #ff8a80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+    text-align: center;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field:last-child {
+    margin-bottom: 0;
+  }
+  input[type="number"] {
+    width: 100%;
+    font-size: 1.3rem;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    -webkit-appearance: none;
+  }
+  input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .unit {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-left: 6px;
+  }
+  .presets {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .preset-btn {
+    flex: 1;
+    min-width: 60px;
+    padding: 8px 0;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .preset-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  details {
+    font-size: 0.9rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--accent-dark);
+    font-weight: 600;
+    padding: 4px 0;
+  }
+  .adv-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .adv-field label {
+    margin: 0;
+  }
+  .adv-field input {
+    width: 90px;
+    font-size: 1rem;
+    padding: 8px 10px;
+  }
+  .result {
+    text-align: center;
+  }
+  .result-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .result-box {
+    flex: 1;
+    border-radius: 12px;
+    padding: 16px 8px;
+    color: #fff;
+  }
+  .result-box.hot { background: linear-gradient(135deg, var(--hot), #c9502a); }
+  .result-box.cold { background: linear-gradient(135deg, var(--cold), #2a78c9); }
+  .result-box .amount {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .result-box .label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  .error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: center;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💧 Kalkulator temperatury wody</h1>
+  <p class="subtitle">Ile wody gorącej, a ile o temperaturze pokojowej wymieszać, żeby uzyskać wodę o zadanej temperaturze</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="targetVolume">Docelowa objętość</label>
+      <input type="number" id="targetVolume" value="150" min="1" step="1">
+      <span class="unit">ml</span>
+      <div class="presets">
+        <button type="button" class="preset-btn" data-vol="100">100 ml</button>
+        <button type="button" class="preset-btn active" data-vol="150">150 ml</button>
+        <button type="button" class="preset-btn" data-vol="200">200 ml</button>
+        <button type="button" class="preset-btn" data-vol="250">250 ml</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="hotTemp">Temperatura wody, którą masz (gorącej)</label>
+      <input type="number" id="hotTemp" value="80" min="1" step="1" inputmode="decimal">
+      <span class="unit">°C</span>
+    </div>
+
+    <details>
+      <summary>Ustawienia zaawansowane</summary>
+      <div class="adv-field">
+        <label for="targetTemp">Temperatura docelowa (°C)</label>
+        <input type="number" id="targetTemp" value="42" step="1">
+      </div>
+      <div class="adv-field">
+        <label for="roomTemp">Temperatura pokojowa (°C)</label>
+        <input type="number" id="roomTemp" value="25" step="1">
+      </div>
+    </details>
+  </div>
+
+  <div class="card result" id="resultCard">
+    <!-- filled by JS -->
+  </div>
+
+  <p class="note">Obliczenia zakładają proste mieszanie objętościowe (bilans ciepła przy stałej pojemności cieplnej wody) i mają charakter orientacyjny.</p>
+</div>
+
+<script>
+  const targetVolumeInput = document.getElementById('targetVolume');
+  const hotTempInput = document.getElementById('hotTemp');
+  const targetTempInput = document.getElementById('targetTemp');
+  const roomTempInput = document.getElementById('roomTemp');
+  const resultCard = document.getElementById('resultCard');
+  const presetButtons = document.querySelectorAll('.preset-btn');
+
+  presetButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      targetVolumeInput.value = btn.dataset.vol;
+      presetButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calculate();
+    });
+  });
+
+  targetVolumeInput.addEventListener('input', () => {
+    presetButtons.forEach(b => b.classList.toggle('active', b.dataset.vol === targetVolumeInput.value));
+    calculate();
+  });
+
+  [hotTempInput, targetTempInput, roomTempInput].forEach(el => {
+    el.addEventListener('input', calculate);
+  });
+
+  function calculate() {
+    const totalVolume = parseFloat(targetVolumeInput.value);
+    const hotTemp = parseFloat(hotTempInput.value);
+    const targetTemp = parseFloat(targetTempInput.value);
+    const roomTemp = parseFloat(roomTempInput.value);
+
+    if ([totalVolume, hotTemp, targetTemp, roomTemp].some(v => isNaN(v))) {
+      resultCard.innerHTML = `<div class="error">Uzupełnij wszystkie pola.</div>`;
+      return;
+    }
+    if (totalVolume <= 0) {
+      resultCard.innerHTML = `<div class="error">Objętość docelowa musi być większa od 0.</div>`;
+      return;
+    }
+    if (targetTemp <= roomTemp) {
+      resultCard.innerHTML = `<div class="error">Temperatura docelowa musi być wyższa niż temperatura pokojowa.</div>`;
+      return;
+    }
+    if (hotTemp <= targetTemp) {
+      resultCard.innerHTML = `<div class="error">Temperatura gorącej wody musi być wyższa niż temperatura docelowa (${targetTemp}°C).</div>`;
+      return;
+    }
+
+    const hotVolume = totalVolume * (targetTemp - roomTemp) / (hotTemp - roomTemp);
+    const roomVolume = totalVolume - hotVolume;
+
+    resultCard.innerHTML = `
+      <div class="result-row">
+        <div class="result-box hot">
+          <div class="amount">${hotVolume.toFixed(0)} ml</div>
+          <div class="label">wody o ${hotTemp}°C</div>
+        </div>
+        <div class="result-box cold">
+          <div class="amount">${roomVolume.toFixed(0)} ml</div>
+          <div class="label">wody o ${roomTemp}°C</div>
+        </div>
+      </div>
+    `;
+  }
+
+  calculate();
+</script>
+</body>
+</html>
