@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Butlo</title>
-<meta name="theme-color" content="#2f8fd1">
+<meta name="theme-color" content="#0f7d8c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,262 +12,434 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    color-scheme: light dark;
-    --bg: #f4f6f8;
-    --card: #ffffff;
-    --text: #1a2027;
-    --muted: #62727f;
-    --accent: #2f8fd1;
-    --accent-dark: #1f6fa8;
-    --border: #dfe6ec;
-    --error-bg: #fdecec;
-    --error-text: #b3261e;
-    --hot: #e8683c;
-    --cold: #3c9ce8;
+    color-scheme: light;
+    --bg: #eef4f6;
+    --surface: #ffffff;
+    --surface-2: #f5fafb;
+    --ink: #16262d;
+    --muted: #5c7480;
+    --border: #d7e6ea;
+    --accent: #0f7d8c;
+    --accent-ink: #ffffff;
+    --hot: #d85a2a;
+    --hot-soft: #fbe4d8;
+    --hot-ink: #7a2c0e;
+    --cold: #2b74ad;
+    --cold-soft: #dcebf7;
+    --cold-ink: #123a5c;
+    --error-bg: #fbe4e0;
+    --error: #a5321f;
+    --shadow: 0 1px 2px rgba(16,38,45,0.04), 0 8px 24px -12px rgba(16,38,45,0.12);
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #14181c;
-      --card: #1e2429;
-      --text: #eef2f5;
-      --muted: #9aa8b2;
-      --accent: #4fa8e0;
-      --accent-dark: #6fbaea;
-      --border: #2c343b;
-      --error-bg: #3a2222;
-      --error-text: #ff8a80;
+    :root:not([data-theme="light"]) {
+      --bg: #0f171b;
+      --surface: #182228;
+      --surface-2: #1d2930;
+      --ink: #edf3f5;
+      --muted: #93a7b0;
+      --border: #29383f;
+      --accent: #4fc2cf;
+      --accent-ink: #0a1416;
+      --hot: #e97b46;
+      --hot-soft: #3a2416;
+      --hot-ink: #ffcda8;
+      --cold: #6cb0e8;
+      --cold-soft: #16273a;
+      --cold-ink: #bfe0ff;
+      --error-bg: #3a201c;
+      --error: #ff9686;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #0f171b;
+    --surface: #182228;
+    --surface-2: #1d2930;
+    --ink: #edf3f5;
+    --muted: #93a7b0;
+    --border: #29383f;
+    --accent: #4fc2cf;
+    --accent-ink: #0a1416;
+    --hot: #e97b46;
+    --hot-soft: #3a2416;
+    --hot-ink: #ffcda8;
+    --cold: #6cb0e8;
+    --cold-soft: #16273a;
+    --cold-ink: #bfe0ff;
+    --error-bg: #3a201c;
+    --error: #ff9686;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
   * { box-sizing: border-box; }
+  html, body { background: var(--bg); }
   body {
     margin: 0;
-    padding: 24px 16px 48px;
+    padding: 28px 18px 56px;
     background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
     display: flex;
     justify-content: center;
   }
-  .wrap {
+  .page {
     width: 100%;
-    max-width: 420px;
+    max-width: 460px;
+  }
+
+  /* ---------- hero / gauge ---------- */
+  .hero {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 6px;
   }
   h1 {
-    font-size: 1.4rem;
-    margin: 0 0 4px;
-    text-align: center;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 6px;
   }
   .subtitle {
-    text-align: center;
     color: var(--muted);
-    font-size: 0.9rem;
-    margin: 0 0 20px;
+    font-size: 0.92rem;
+    max-width: 34ch;
+    margin: 0 auto 20px;
+    text-wrap: balance;
   }
+
+  .gauge {
+    display: block;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .gauge text {
+    font-family: "IBM Plex Mono", monospace;
+    fill: var(--muted);
+  }
+
+  /* ---------- cards ---------- */
   .card {
-    background: var(--card);
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
   }
   label {
-    display: block;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--muted);
-    margin-bottom: 6px;
   }
-  .field {
-    margin-bottom: 16px;
+  .field-value {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82rem;
+    color: var(--ink);
+    font-weight: 600;
   }
-  .field:last-child {
-    margin-bottom: 0;
-  }
-  input[type="number"] {
-    width: 100%;
-    font-size: 1.3rem;
-    padding: 12px 14px;
+  .input-row {
+    display: flex;
+    align-items: center;
     border: 1.5px solid var(--border);
-    border-radius: 10px;
-    background: transparent;
-    color: var(--text);
-    -webkit-appearance: none;
+    border-radius: 12px;
+    padding: 4px 14px;
+    background: var(--surface-2);
   }
-  input[type="number"]:focus {
-    outline: none;
+  .input-row:focus-within {
     border-color: var(--accent);
   }
+  input[type="number"] {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.35rem;
+    font-weight: 600;
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    -webkit-appearance: none;
+  }
+  input[type="number"]:focus { outline: none; }
   .unit {
     color: var(--muted);
-    font-size: 0.95rem;
-    margin-left: 6px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    white-space: nowrap;
+    padding-left: 8px;
   }
   .presets {
     display: flex;
     gap: 8px;
-    margin-top: 8px;
-    flex-wrap: wrap;
+    margin-top: 10px;
   }
   .preset-btn {
     flex: 1;
-    min-width: 60px;
-    padding: 8px 0;
-    border-radius: 8px;
+    padding: 9px 0;
+    border-radius: 9px;
     border: 1.5px solid var(--border);
     background: transparent;
-    color: var(--text);
-    font-size: 0.9rem;
+    color: var(--ink);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
   }
   .preset-btn.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
   }
-  details {
-    font-size: 0.9rem;
-  }
+
+  details { font-size: 0.88rem; }
   summary {
     cursor: pointer;
-    color: var(--accent-dark);
+    color: var(--accent);
     font-weight: 600;
-    padding: 4px 0;
+    padding: 6px 0;
+    list-style: none;
   }
-  .adv-field {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 12px;
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "⚙ ";
   }
-  .adv-field label {
-    margin: 0;
-  }
-  .adv-field input {
-    width: 90px;
-    font-size: 1rem;
-    padding: 8px 10px;
-  }
-  .result {
-    text-align: center;
-  }
-  .result-row {
-    display: flex;
+  .adv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
     margin-top: 12px;
   }
+  .adv-field .input-row { padding: 2px 10px; }
+  .adv-field input { font-size: 1rem; padding: 8px 0; }
+
+  /* ---------- result ---------- */
+  .result-card { padding: 22px 20px; }
+  .result-heading {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .mixbar {
+    display: flex;
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--border);
+    margin-bottom: 18px;
+  }
+  .mixbar .seg { height: 100%; transition: width 0.15s ease; }
+  .mixbar .seg.hot { background: var(--hot); }
+  .mixbar .seg.cold { background: var(--cold); }
+
+  .result-row {
+    display: flex;
+    gap: 12px;
+  }
   .result-box {
     flex: 1;
-    border-radius: 12px;
-    padding: 16px 8px;
-    color: #fff;
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
   }
-  .result-box.hot { background: linear-gradient(135deg, var(--hot), #c9502a); }
-  .result-box.cold { background: linear-gradient(135deg, var(--cold), #2a78c9); }
+  .result-box.hot { background: var(--hot-soft); color: var(--hot-ink); }
+  .result-box.cold { background: var(--cold-soft); color: var(--cold-ink); }
   .result-box .amount {
-    font-size: 1.6rem;
-    font-weight: 700;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
   }
+  .result-box .amount .u { font-size: 1rem; font-weight: 500; opacity: 0.8; }
   .result-box .label {
-    font-size: 0.8rem;
-    opacity: 0.9;
-    margin-top: 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 4px;
   }
+
   .error {
     background: var(--error-bg);
-    color: var(--error-text);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 0.9rem;
+    color: var(--error);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
     text-align: center;
+    font-weight: 500;
   }
+
   .note {
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     text-align: center;
-    margin-top: 14px;
+    line-height: 1.5;
+    margin: 16px 4px 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mixbar .seg { transition: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>💧 Butlo</h1>
-  <p class="subtitle">Ile wody gorącej, a ile o temperaturze pokojowej wymieszać, żeby uzyskać wodę o zadanej temperaturze</p>
+
+<div class="page">
+  <div class="hero">
+    <p class="eyebrow">Kalkulator butelki</p>
+    <h1>Butlo</h1>
+    <p class="subtitle">Wymieszaj wodę gorącą z wodą o temperaturze pokojowej, żeby trafić dokładnie w zadaną temperaturę.</p>
+    <svg class="gauge" width="280" height="64" viewBox="0 0 280 64" id="gauge" aria-hidden="true"></svg>
+  </div>
 
   <div class="card">
     <div class="field">
-      <label for="targetVolume">Docelowa objętość</label>
-      <input type="number" id="targetVolume" value="150" min="1" step="1">
-      <span class="unit">ml</span>
+      <div class="field-head">
+        <label for="targetVolume">Docelowa objętość</label>
+      </div>
+      <div class="input-row">
+        <input type="number" id="targetVolume" value="150" min="1" step="1">
+        <span class="unit">ml</span>
+      </div>
       <div class="presets">
-        <button type="button" class="preset-btn" data-vol="100">100 ml</button>
-        <button type="button" class="preset-btn active" data-vol="150">150 ml</button>
-        <button type="button" class="preset-btn" data-vol="200">200 ml</button>
-        <button type="button" class="preset-btn" data-vol="250">250 ml</button>
+        <button type="button" class="preset-btn" data-vol="100">100</button>
+        <button type="button" class="preset-btn active" data-vol="150">150</button>
+        <button type="button" class="preset-btn" data-vol="200">200</button>
+        <button type="button" class="preset-btn" data-vol="250">250</button>
       </div>
     </div>
 
     <div class="field">
-      <label for="hotTemp">Temperatura wody, którą masz (gorącej)</label>
-      <input type="number" id="hotTemp" value="80" min="1" step="1" inputmode="decimal">
-      <span class="unit">°C</span>
+      <div class="field-head">
+        <label for="hotTemp">Temperatura wody, którą masz</label>
+      </div>
+      <div class="input-row">
+        <input type="number" id="hotTemp" value="80" min="1" step="1" inputmode="decimal">
+        <span class="unit">°C</span>
+      </div>
     </div>
 
     <details>
       <summary>Ustawienia zaawansowane</summary>
-      <div class="adv-field">
-        <label for="targetTemp">Temperatura docelowa (°C)</label>
-        <input type="number" id="targetTemp" value="42" step="1">
-      </div>
-      <div class="adv-field">
-        <label for="roomTemp">Temperatura pokojowa (°C)</label>
-        <input type="number" id="roomTemp" value="25" step="1">
+      <div class="adv-grid">
+        <div class="adv-field">
+          <label for="targetTemp">Cel</label>
+          <div class="input-row">
+            <input type="number" id="targetTemp" value="42" step="1">
+            <span class="unit">°C</span>
+          </div>
+        </div>
+        <div class="adv-field">
+          <label for="roomTemp">Pokojowa</label>
+          <div class="input-row">
+            <input type="number" id="roomTemp" value="25" step="1">
+            <span class="unit">°C</span>
+          </div>
+        </div>
       </div>
     </details>
   </div>
 
-  <div class="card result" id="resultCard">
-    <!-- filled by JS -->
-  </div>
+  <div class="card result-card" id="resultCard"></div>
 
-  <p class="note">Obliczenia zakładają proste mieszanie objętościowe (bilans ciepła przy stałej pojemności cieplnej wody) i mają charakter orientacyjny.</p>
+  <p class="note">Obliczenia zakładają proste mieszanie objętościowe wody (bilans cieplny przy stałej pojemności cieplnej) — wynik ma charakter orientacyjny.</p>
 </div>
 
 <script>
-  const targetVolumeInput = document.getElementById('targetVolume');
-  const hotTempInput = document.getElementById('hotTemp');
-  const targetTempInput = document.getElementById('targetTemp');
-  const roomTempInput = document.getElementById('roomTemp');
-  const resultCard = document.getElementById('resultCard');
+  const $ = id => document.getElementById(id);
+  const targetVolumeInput = $('targetVolume');
+  const hotTempInput = $('hotTemp');
+  const targetTempInput = $('targetTemp');
+  const roomTempInput = $('roomTemp');
+  const resultCard = $('resultCard');
   const presetButtons = document.querySelectorAll('.preset-btn');
+  const gaugeSvg = $('gauge');
 
   presetButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       targetVolumeInput.value = btn.dataset.vol;
       presetButtons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      calculate();
+      update();
     });
   });
 
   targetVolumeInput.addEventListener('input', () => {
     presetButtons.forEach(b => b.classList.toggle('active', b.dataset.vol === targetVolumeInput.value));
-    calculate();
+    update();
   });
 
-  [hotTempInput, targetTempInput, roomTempInput].forEach(el => {
-    el.addEventListener('input', calculate);
-  });
+  [hotTempInput, targetTempInput, roomTempInput].forEach(el => el.addEventListener('input', update));
 
-  function calculate() {
+  function drawGauge(roomTemp, targetTemp, hotTemp) {
+    const w = 280, h = 64;
+    const scaleMin = Math.min(roomTemp - 5, 15);
+    const scaleMax = Math.max(hotTemp + 5, 100);
+    const x0 = 14, x1 = w - 14;
+    const y = 34;
+    const toX = t => x0 + (x1 - x0) * (t - scaleMin) / (scaleMax - scaleMin);
+
+    const clampedHot = Math.max(scaleMin, Math.min(scaleMax, hotTemp));
+    const roomX = toX(roomTemp);
+    const targetX = toX(targetTemp);
+    const hotX = toX(clampedHot);
+
+    let svg = '';
+    svg += `<defs><linearGradient id="trackGrad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="var(--cold)"/>
+      <stop offset="100%" stop-color="var(--hot)"/>
+    </linearGradient></defs>`;
+    svg += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="url(#trackGrad)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>`;
+    // room marker
+    svg += `<circle cx="${roomX}" cy="${y}" r="4" fill="var(--cold)"/>`;
+    svg += `<text x="${roomX}" y="${y+20}" font-size="10" text-anchor="middle">${roomTemp}°</text>`;
+    // hot marker
+    svg += `<circle cx="${hotX}" cy="${y}" r="4" fill="var(--hot)"/>`;
+    svg += `<text x="${hotX}" y="${y+20}" font-size="10" text-anchor="middle">${hotTemp}°</text>`;
+    // target marker (bigger, on top)
+    svg += `<line x1="${targetX}" y1="${y-12}" x2="${targetX}" y2="${y+12}" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>`;
+    svg += `<text x="${targetX}" y="${y-16}" font-size="11" font-weight="600" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace">cel ${targetTemp}°</text>`;
+
+    gaugeSvg.innerHTML = svg;
+  }
+
+  function update() {
     const totalVolume = parseFloat(targetVolumeInput.value);
     const hotTemp = parseFloat(hotTempInput.value);
     const targetTemp = parseFloat(targetTempInput.value);
     const roomTemp = parseFloat(roomTempInput.value);
 
-    if ([totalVolume, hotTemp, targetTemp, roomTemp].some(v => isNaN(v))) {
+    if (![totalVolume, hotTemp, targetTemp, roomTemp].some(Number.isNaN)) {
+      drawGauge(roomTemp, targetTemp, hotTemp);
+    }
+
+    if ([totalVolume, hotTemp, targetTemp, roomTemp].some(v => Number.isNaN(v))) {
       resultCard.innerHTML = `<div class="error">Uzupełnij wszystkie pola.</div>`;
       return;
     }
@@ -276,33 +448,39 @@
       return;
     }
     if (targetTemp <= roomTemp) {
-      resultCard.innerHTML = `<div class="error">Temperatura docelowa musi być wyższa niż temperatura pokojowa.</div>`;
+      resultCard.innerHTML = `<div class="error">Temperatura docelowa musi być wyższa niż temperatura pokojowa (${roomTemp}°C).</div>`;
       return;
     }
     if (hotTemp <= targetTemp) {
-      resultCard.innerHTML = `<div class="error">Temperatura gorącej wody musi być wyższa niż temperatura docelowa (${targetTemp}°C).</div>`;
+      resultCard.innerHTML = `<div class="error">Temperatura wody, którą masz, musi być wyższa niż cel (${targetTemp}°C).</div>`;
       return;
     }
 
     const hotVolume = totalVolume * (targetTemp - roomTemp) / (hotTemp - roomTemp);
     const roomVolume = totalVolume - hotVolume;
+    const hotPct = (hotVolume / totalVolume) * 100;
+    const roomPct = 100 - hotPct;
 
     resultCard.innerHTML = `
+      <p class="result-heading">Wymieszaj</p>
+      <div class="mixbar">
+        <div class="seg hot" style="width:${hotPct}%"></div>
+        <div class="seg cold" style="width:${roomPct}%"></div>
+      </div>
       <div class="result-row">
         <div class="result-box hot">
-          <div class="amount">${hotVolume.toFixed(0)} ml</div>
-          <div class="label">wody o ${hotTemp}°C</div>
+          <div class="amount">${hotVolume.toFixed(0)}<span class="u"> ml</span></div>
+          <div class="label">wody ${hotTemp}°C</div>
         </div>
         <div class="result-box cold">
-          <div class="amount">${roomVolume.toFixed(0)} ml</div>
-          <div class="label">wody o ${roomTemp}°C</div>
+          <div class="amount">${roomVolume.toFixed(0)}<span class="u"> ml</span></div>
+          <div class="label">wody ${roomTemp}°C</div>
         </div>
       </div>
     `;
   }
 
-  calculate();
-
+  update();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch(() => {});
